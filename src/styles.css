@@ -1,6 +1,5 @@
 @import "tailwindcss" source(none);
 @source "../src";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -21,13 +20,13 @@
 @theme inline {
   --font-display: "Cormorant Garamond", serif;
   --font-body: "Poppins", sans-serif;
-  --color-ivory: #FAF7F2;
-  --color-sand: #E9DFD3;
-  --color-taupe: #BFAE9C;
-  --color-espresso: #2E2521;
-  --color-gold: #B89B72;
-  --color-gold-light: #E3CFA9;
-  --color-rose: #C9A9A6;
+  --color-ivory: #faf7f2;
+  --color-sand: #e9dfd3;
+  --color-taupe: #bfae9c;
+  --color-espresso: #2e2521;
+  --color-gold: #b89b72;
+  --color-gold-light: #e3cfa9;
+  --color-rose: #c9a9a6;
   --shadow-soft: 0 8px 30px -12px rgb(46 37 33 / 0.18);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -73,27 +72,29 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #FAF7F2;
-  --foreground: #2E2521;
-  --card: #FFFFFF;
-  --card-foreground: #2E2521;
-  --popover: #FFFFFF;
-  --popover-foreground: #2E2521;
-  --primary: #2E2521;
-  --primary-foreground: #FAF7F2;
-  --secondary: #E9DFD3;
-  --secondary-foreground: #2E2521;
-  --muted: #E9DFD3;
-  --muted-foreground: #6E625A;
-  --accent: #B89B72;
-  --accent-foreground: #FAF7F2;
+  --background: #faf7f2;
+  --foreground: #2e2521;
+  --card: #ffffff;
+  --card-foreground: #2e2521;
+  --popover: #ffffff;
+  --popover-foreground: #2e2521;
+  --primary: #2e2521;
+  --primary-foreground: #faf7f2;
+  --secondary: #e9dfd3;
+  --secondary-foreground: #2e2521;
+  --muted: #e9dfd3;
+  --muted-foreground: #6e625a;
+  --accent: #b89b72;
+  --accent-foreground: #faf7f2;
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: #FAF7F2;
-  --border: #E9DFD3;
-  --input: #E9DFD3;
-  --ring: #B89B72;
+  --destructive-foreground: #faf7f2;
+  --border: #e9dfd3;
+  --input: #e9dfd3;
+  --ring: #b89b72;
 }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 .dark {
   --background: oklch(0.129 0.042 264.695);
@@ -138,5 +139,32 @@ html { scroll-behavior: smooth; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+/* A chosen piece settles into the Build Your Look board. */
+@keyframes look-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-2deg);
+  }
+}
+.look-pop {
+  animation: look-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Printing an order prints only its invoice. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-invoice,
+  .print-invoice * {
+    visibility: visible;
+  }
+  .print-invoice {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
   }
 }
