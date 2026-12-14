@@ -12,7 +12,24 @@ export default defineConfig(({ command }) => ({
     // src/server.ts wraps the server so a crash still shows a friendly page.
     tanstackStart({ server: { entry: "server" } }),
     // Builds the server for wherever it is hosted: Vercel, Netlify, Cloudflare or plain Node.
-    command === "build" && nitro(),
+    command === "build" &&
+      nitro({
+        routeRules: {
+          "/**": {
+            headers: {
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "DENY",
+              "referrer-policy": "strict-origin-when-cross-origin",
+              "content-security-policy":
+                "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+            },
+          },
+          // Browsers keep these for a week instead of asking again on every visit.
+          "/fonts/**": { headers: { "cache-control": "public, max-age=604800" } },
+          "/products/**": { headers: { "cache-control": "public, max-age=604800" } },
+          "/site/**": { headers: { "cache-control": "public, max-age=604800" } },
+        },
+      }),
     viteReact(),
   ],
   css: { transformer: "lightningcss" },

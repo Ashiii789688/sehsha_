@@ -22,7 +22,7 @@ export const checkoutSchema = z.object({
 
 const inches = (label: string, min: number, max: number) =>
   z.coerce
-    .number({ invalid_type_error: `Please enter ${label}.` })
+    .number({ error: `Please enter ${label}.` })
     .min(min, `${label} should be between ${min} and ${max} inches.`)
     .max(max, `${label} should be between ${min} and ${max} inches.`);
 

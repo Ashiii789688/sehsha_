@@ -33,6 +33,7 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
           key={hero.sideImage}
           src={hero.sideImage}
           label={hero.sideTitle}
+          loading="lazy"
           alt={hero.sideTitle}
           width={768}
           height={1280}

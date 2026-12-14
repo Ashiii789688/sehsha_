@@ -61,7 +61,7 @@ export function Footer({ contact }: { contact: SiteContent["contact"] }) {
               Join the Circle
             </button>
           </div>
-          {error && <p className="mt-2 text-left text-xs text-rose">{error}</p>}
+          {error && <p className="mt-2 text-left text-xs text-gold-light">{error}</p>}
         </form>
         <div className="mt-8 flex gap-5">
           {contact.whatsapp && (
@@ -70,7 +70,7 @@ export function Footer({ contact }: { contact: SiteContent["contact"] }) {
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"
-              className="hover:text-gold"
+              className="hover:text-gold-light"
             >
               <MessageCircle className="h-5 w-5" />
             </a>
@@ -80,7 +80,7 @@ export function Footer({ contact }: { contact: SiteContent["contact"] }) {
             target={contact.instagram ? "_blank" : undefined}
             rel="noreferrer"
             aria-label="Instagram"
-            className="hover:text-gold"
+            className="hover:text-gold-light"
           >
             <Instagram className="h-5 w-5" />
           </a>
@@ -89,7 +89,7 @@ export function Footer({ contact }: { contact: SiteContent["contact"] }) {
             target={contact.facebook ? "_blank" : undefined}
             rel="noreferrer"
             aria-label="Facebook"
-            className="hover:text-gold"
+            className="hover:text-gold-light"
           >
             <Facebook className="h-5 w-5" />
           </a>
@@ -98,16 +98,16 @@ export function Footer({ contact }: { contact: SiteContent["contact"] }) {
             target={contact.tiktok ? "_blank" : undefined}
             rel="noreferrer"
             aria-label="TikTok"
-            className="hover:text-gold"
+            className="hover:text-gold-light"
           >
             <Music2 className="h-5 w-5" />
           </a>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-          <Link to="/track" className="underline hover:text-gold">
+          <Link to="/track" className="underline hover:text-gold-light">
             Track your order
           </Link>
-          <Link to="/help" className="underline hover:text-gold">
+          <Link to="/help" className="underline hover:text-gold-light">
             Ask us a question
           </Link>
         </div>
