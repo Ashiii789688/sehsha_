@@ -24,6 +24,7 @@ export default defineConfig(({ command }) => ({
                 "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
             },
           },
+          "/guide": { redirect: "/guide/index.html" },
           // Browsers keep these for a week instead of asking again on every visit.
           "/fonts/**": { headers: { "cache-control": "public, max-age=604800" } },
           "/products/**": { headers: { "cache-control": "public, max-age=604800" } },

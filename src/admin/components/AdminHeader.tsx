@@ -44,6 +44,9 @@ export function AdminHeader({ onSignOut }: { onSignOut: () => void }) {
               Reset data
             </button>
           )}
+          <a href="/guide/index.html" target="_blank" className={outlineButton}>
+            Help
+          </a>
           <button onClick={onSignOut} className={outlineButton}>
             Sign out
           </button>

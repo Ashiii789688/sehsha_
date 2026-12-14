@@ -20,5 +20,6 @@ npm test             # cart and form tests
 npm run test:db      # database rules tests
 ```
 
+- User guide with pictures: `/guide` on the website
 - [Setup](docs/SETUP.md): connect the database and publish
 - [How to explain it](docs/EXPLAIN.md): features, structure, common questions

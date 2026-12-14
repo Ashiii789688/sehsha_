@@ -111,7 +111,10 @@ export function LoginForm() {
               </button>
             </form>
           </div>
-          <div className="mt-6 text-center">
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-center">
+            <a href="/guide/index.html" className="text-sm underline">
+              New here? Read the guide
+            </a>
             <Link to="/" className="inline-flex items-center gap-2 text-sm underline">
               <ArrowLeft className="h-4 w-4" /> Back to the shop
             </Link>
