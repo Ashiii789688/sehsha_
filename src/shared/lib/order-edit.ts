@@ -1,4 +1,4 @@
-import type { EditLine, Order } from "@/shared/backend/types";
+import type { EditLine, Order } from "@/shared/api/types";
 import type { Category } from "@/shared/data/categories";
 import type { Product } from "@/shared/data/products";
 import { quote, type Settings } from "./pricing";

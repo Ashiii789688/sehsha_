@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { toEnglishDigits } from "@/shared/lib/digits";
-import { backend } from "@/shared/backend";
-import { errorText } from "@/shared/backend/errors";
+import { api } from "@/shared/api";
+import { errorText } from "@/shared/api/errors";
 import { Field, FormError, inputClass, primaryButton } from "@/shared/components/form";
 import { useHydrated } from "@/shop/hooks/use-hydrated";
 
@@ -25,7 +25,7 @@ export function FindQueryForm({ queryNo: initial, onFound }: Props) {
     try {
       const number = Number(toEnglishDigits(queryNo).replace(/\D/g, ""));
       const digits = toEnglishDigits(phone).replace(/[^0-9+]/g, "");
-      if (await backend.trackQuery(number, digits)) onFound(number, digits);
+      if (await api.trackQuery(number, digits)) onFound(number, digits);
       else setError("No question matches that number and phone.");
     } catch (err) {
       setError(errorText(err));

@@ -1,18 +1,16 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { FormError, inputClass, primaryButton } from "@/shared/components/form";
-import { backend } from "@/shared/backend";
-import { errorText } from "@/shared/backend/errors";
-import { isMock } from "@/shared/backend";
-import { MOCK_LOGIN } from "@/shared/backend/mock";
+import { api } from "@/shared/api";
+import { errorText } from "@/shared/api/errors";
 
 const label = "mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground";
 const icon = "pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold";
 
 export function LoginForm() {
-  const [email, setEmail] = useState(isMock ? MOCK_LOGIN.email : "");
-  const [password, setPassword] = useState(isMock ? MOCK_LOGIN.password : "");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -22,7 +20,7 @@ export function LoginForm() {
     setBusy(true);
     setError("");
     try {
-      await backend.signIn(email.trim(), password);
+      await api.signIn(email.trim(), password);
     } catch (err) {
       setError(errorText(err));
     }
@@ -56,11 +54,6 @@ export function LoginForm() {
             <p className="text-xs uppercase tracking-[0.25em] text-gold">Admin Login</p>
             <h1 className="mt-2 font-display text-4xl">Welcome back</h1>
             <p className="mt-1 text-sm text-muted-foreground">Sign in to manage your shop.</p>
-            {isMock && (
-              <p className="mt-4 rounded-xl bg-sand px-4 py-3 text-sm">
-                Practice mode with sample data. The demo login is filled in for you.
-              </p>
-            )}
             <form onSubmit={submit} className="mt-6 space-y-4">
               <label className="block">
                 <span className={label}>Email</span>
@@ -115,7 +108,7 @@ export function LoginForm() {
             <a href="/guide/index.html" className="text-sm underline">
               New here? Read the guide
             </a>
-            <Link to="/" className="inline-flex items-center gap-2 text-sm underline">
+            <Link href="/" className="inline-flex items-center gap-2 text-sm underline">
               <ArrowLeft className="h-4 w-4" /> Back to the shop
             </Link>
           </div>

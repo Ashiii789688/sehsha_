@@ -1,4 +1,4 @@
-import type { Message } from "@/shared/backend/types";
+import type { Message } from "@/shared/api/types";
 import { formatDateTime } from "./Timeline";
 
 interface Props {

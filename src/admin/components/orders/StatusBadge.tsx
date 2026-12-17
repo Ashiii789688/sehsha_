@@ -1,4 +1,4 @@
-import type { OrderStatus } from "@/shared/backend/types";
+import type { OrderStatus } from "@/shared/api/types";
 
 const colors: Record<OrderStatus, string> = {
   pending: "bg-gold text-ivory",

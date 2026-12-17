@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { backend } from "@/shared/backend";
+import Link from "next/link";
+import { api } from "@/shared/api";
 import { Card } from "./Card";
 
 const LOW = 2;
 
 /** Sizes and colours that are about to run out. */
 export function LowStock() {
-  const catalog = useQuery({ queryKey: ["products"], queryFn: () => backend.fetchCatalog() });
+  const catalog = useQuery({ queryKey: ["products"], queryFn: () => api.fetchCatalog() });
   const rows = (catalog.data?.products ?? []).flatMap((p) =>
     Object.entries(p.stock ?? {})
       .filter(([, left]) => left <= LOW)
@@ -33,7 +33,7 @@ export function LowStock() {
             </li>
           ))}
         </ul>
-        <Link to="/admin/products" className="mt-2 inline-block text-sm underline">
+        <Link href="/admin/products" className="mt-2 inline-block text-sm underline">
           Update stock
         </Link>
       </Card>

@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
-import { mockBackend, MOCK_LOGIN, resetMockData } from "@/shared/backend/mock";
-import { priceChanged } from "@/shared/backend/types";
+import { freshShop, shop } from "./test-shop";
+import { priceChanged } from "@/shared/api/types";
 import { seedCategories } from "@/shared/data/categories";
 import { demoProducts } from "@/shared/data/products";
 import { normalPhone } from "@/shared/lib/phone";
@@ -26,15 +26,7 @@ const customer = {
   notes: "",
 };
 
-beforeEach(() => {
-  const saved = new Map<string, string>();
-  vi.stubGlobal("localStorage", {
-    getItem: (key: string) => saved.get(key) ?? null,
-    setItem: (key: string, value: string) => saved.set(key, value),
-    removeItem: (key: string) => saved.delete(key),
-  });
-  resetMockData();
-});
+beforeEach(freshShop);
 
 describe("Phone numbers", () => {
   it("treats every spelling of one number as the same", () => {
@@ -132,12 +124,10 @@ describe("Product and number rules", () => {
   });
 
   it("keeps stock right when a renamed or removed colour's order is cancelled", async () => {
-    await mockBackend.signIn(MOCK_LOGIN.email, MOCK_LOGIN.password);
-    const rida = async () =>
-      (await mockBackend.fetchCatalog()).products.find((p) => p.id === "rida")!;
+    const rida = async () => (await shop.fetchCatalog()).products.find((p) => p.id === "rida")!;
     const save = async (name: string, stock: number, renames: { from: string; to: string }[]) => {
       const { id, ...values } = await rida();
-      await mockBackend.saveProduct(
+      await shop.saveProduct(
         id,
         { ...values, colors: [{ name, hex: "#c9a86a" }], stock: { [`|${name}`]: stock } },
         null,
@@ -147,73 +137,70 @@ describe("Product and number rules", () => {
       );
     };
     await save("Gold", 5, []);
-    const no = await mockBackend.placeOrder(customer, [line("rida", 2)]);
+    const no = await shop.placeOrder(customer, [line("rida", 2)]);
     await save("Golden", 3, [{ from: "Gold", to: "Golden" }]);
-    const order = (await mockBackend.listOrders()).find((o) => o.order_no === no)!;
+    const order = (await shop.listOrders()).find((o) => o.order_no === no)!;
     expect(order.order_items[0]!.color).toBe("Golden");
-    await mockBackend.setOrderStatus(order.id, "cancelled");
+    await shop.setOrderStatus(order.id, "cancelled");
     expect((await rida()).stock).toEqual({ "|Golden": 5 });
 
     // Removed altogether (not renamed): nothing is put under a colour that does not exist.
-    const second = await mockBackend.placeOrder(customer, [{ ...line("rida"), color: "Golden" }]);
+    const second = await shop.placeOrder(customer, [{ ...line("rida"), color: "Golden" }]);
     await save("Silver", 4, []);
-    const gone = (await mockBackend.listOrders()).find((o) => o.order_no === second)!;
-    await mockBackend.setOrderStatus(gone.id, "cancelled");
+    const gone = (await shop.listOrders()).find((o) => o.order_no === second)!;
+    await shop.setOrderStatus(gone.id, "cancelled");
     expect((await rida()).stock).toEqual({ "|Silver": 4 });
   });
 });
 
-describe("Checkout rules (mock data)", () => {
+describe("Checkout rules", () => {
   it("makes one order from a double submit", async () => {
     const check = { ref: "same-ref" };
     const [a, b] = await Promise.all([
-      mockBackend.placeOrder(customer, [line("sahar")], check),
-      mockBackend.placeOrder(customer, [line("sahar")], check),
+      shop.placeOrder(customer, [line("sahar")], check),
+      shop.placeOrder(customer, [line("sahar")], check),
     ]);
     expect(a).toBe(b);
-    await mockBackend.signIn(MOCK_LOGIN.email, MOCK_LOGIN.password);
-    expect((await mockBackend.listOrders()).filter((o) => o.order_no === a)).toHaveLength(1);
+    expect((await shop.listOrders()).filter((o) => o.order_no === a)).toHaveLength(1);
   });
 
   it("limits waiting orders for one phone, however it is written", async () => {
     for (const phone of ["03001234567", "+92 300 1234567", "0300-1234567"]) {
-      await mockBackend.placeOrder({ ...customer, phone }, [line("rida")]);
+      await shop.placeOrder({ ...customer, phone }, [line("rida")]);
     }
     await expect(
-      mockBackend.placeOrder({ ...customer, phone: "923001234567" }, [line("rida")]),
+      shop.placeOrder({ ...customer, phone: "923001234567" }, [line("rida")]),
     ).rejects.toThrow(/orders waiting/);
   });
 
   it("refuses a total that is no longer true, and bad quantities", async () => {
-    await expect(mockBackend.placeOrder(customer, [line("sahar")], { total: 1 })).rejects.toThrow(
+    await expect(shop.placeOrder(customer, [line("sahar")], { total: 1 })).rejects.toThrow(
       priceChanged,
     );
     for (const quantity of [0, -1, 1.5, 11, Number.NaN]) {
-      await expect(mockBackend.placeOrder(customer, [line("sahar", quantity)])).rejects.toThrow();
+      await expect(shop.placeOrder(customer, [line("sahar", quantity)])).rejects.toThrow();
     }
     // Two lines of the same thing count together.
-    await expect(
-      mockBackend.placeOrder(customer, [line("sahar", 6), line("sahar", 6)]),
-    ).rejects.toThrow();
+    await expect(shop.placeOrder(customer, [line("sahar", 6), line("sahar", 6)])).rejects.toThrow();
   });
 
   it("refuses a needed-by date in the past", async () => {
     await expect(
-      mockBackend.submitCustomRequest(
+      shop.submitCustomRequest(
         {
-          name: "A",
+          name: "Ayesha",
           phone: "03001234567",
           garment: "Abaya",
-          fabric: "Nida",
+          fabric: "Premium Nida",
           color: "Black",
-          measurements: {},
+          measurements: { length: 54, bust: 36, shoulder: 15, sleeve: 23 },
           city: "Lahore",
           neededBy: "2000-01-01",
           notes: "",
         },
         null,
       ),
-    ).rejects.toThrow(/past/);
+    ).rejects.toThrow(/today or a later date/);
   });
 
   it("does not let a huge or empty form through", () => {

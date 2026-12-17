@@ -2,8 +2,8 @@ import { useSingleMutation } from "@/shared/lib/single-flight";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { formatDate } from "@/admin/format";
-import { backend } from "@/shared/backend";
-import type { CustomRequest, RequestChanges } from "@/shared/backend/types";
+import { api } from "@/shared/api";
+import type { CustomRequest, RequestChanges } from "@/shared/api/types";
 import {
   Field,
   FormError,
@@ -73,7 +73,7 @@ function EditForm({ r, onDone }: { r: CustomRequest; onDone: () => void }) {
       if (changed("color")) changes.color = form.color;
       if (changed("needed_by")) changes.needed_by = form.needed_by || null;
       if (changed("measurements")) changes.measurements = measurements;
-      if (Object.keys(changes).length) await backend.updateRequest(r.id, changes);
+      if (Object.keys(changes).length) await api.updateRequest(r.id, changes);
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries();

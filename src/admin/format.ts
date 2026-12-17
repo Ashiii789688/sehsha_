@@ -1,4 +1,4 @@
-import type { QueryStatus } from "@/shared/backend/types";
+import type { QueryStatus } from "@/shared/api/types";
 
 export const formatDate = (value: string) =>
   new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

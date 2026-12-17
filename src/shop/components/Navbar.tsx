@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Heart, Menu, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState, type MouseEvent } from "react";
 
@@ -52,8 +52,7 @@ export function Navbar({
       {sections.map((s) => (
         <Link
           key={s.hash}
-          to="/"
-          hash={s.hash}
+          href={`/#${s.hash}`}
           onClick={go(s.hash)}
           className={`${className} ${s.wide ? "lg:hidden xl:inline" : ""}`}
         >
@@ -61,13 +60,13 @@ export function Navbar({
         </Link>
       ))}
       <Link
-        to="/look"
+        href="/look"
         onClick={() => setMenu(false)}
         className={`${className} font-medium text-gold`}
       >
         Build Your Look
       </Link>
-      <Link to="/custom-order" onClick={() => setMenu(false)} className={className}>
+      <Link href="/custom-order" onClick={() => setMenu(false)} className={className}>
         Custom Order
       </Link>
     </>
@@ -81,7 +80,10 @@ export function Navbar({
         <nav className="hidden gap-6 whitespace-nowrap text-sm lg:flex">
           {links("hover:text-gold")}
         </nav>
-        <Link to="/" className="font-display text-2xl tracking-[0.3em] md:text-3xl lg:text-center">
+        <Link
+          href="/"
+          className="font-display text-2xl tracking-[0.3em] md:text-3xl lg:text-center"
+        >
           SEHSHA
         </Link>
         <div className="flex items-center justify-end gap-1">

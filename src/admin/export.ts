@@ -1,4 +1,4 @@
-import type { Order } from "@/shared/backend/types";
+import type { Order } from "@/shared/api/types";
 import { localDate } from "@/shared/lib/date";
 
 /** Quotes a value, and stops Excel from running text a customer typed as a formula. */

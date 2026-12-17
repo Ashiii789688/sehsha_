@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { backend } from "@/shared/backend";
+import { api } from "@/shared/api";
 
 export function ReferencePhoto({ path }: { path: string }) {
   const url = useQuery({
     queryKey: ["reference", path],
     staleTime: 4 * 60_000,
-    queryFn: () => backend.referencePhotoUrl(path),
+    queryFn: () => api.referencePhotoUrl(path),
   });
   if (url.error) return <p className="text-sm text-muted-foreground">Photo not available.</p>;
   if (!url.data) return null;

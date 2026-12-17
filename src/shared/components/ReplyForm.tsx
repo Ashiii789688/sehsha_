@@ -1,7 +1,7 @@
 import { useSingleMutation } from "@/shared/lib/single-flight";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
-import { errorText } from "@/shared/backend/errors";
+import { errorText } from "@/shared/api/errors";
 import { FormError, inputClass, primaryButton } from "./form";
 
 /** A message box. After sending, everything on screen reloads so the reply appears. */

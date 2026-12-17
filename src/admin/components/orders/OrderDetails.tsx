@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Card } from "@/admin/components/Card";
 import { CustomerChat } from "@/admin/components/queries/CustomerChat";
 import { formatDate } from "@/admin/format";
-import { backend } from "@/shared/backend";
+import { api } from "@/shared/api";
 import {
   editableStatuses,
   nextStatuses,
@@ -14,7 +14,7 @@ import {
   type OrderChanges,
   type OrderStatus,
   type PaymentStatus,
-} from "@/shared/backend/types";
+} from "@/shared/api/types";
 import {
   Field,
   FormError,
@@ -65,12 +65,12 @@ export function OrderDetails({ order: o, shop, earlier, onBack, onOpen }: Props)
   };
   // The next step's button appears where this one was, so a double click must not reach it.
   const move = useSingleMutation(
-    { mutationFn: (status: OrderStatus) => backend.setOrderStatus(o.id, status), onSettled },
+    { mutationFn: (status: OrderStatus) => api.setOrderStatus(o.id, status), onSettled },
     800,
   );
   const save = useSingleMutation({
     mutationFn: async () => {
-      if (Object.keys(draft).length) await backend.updateOrder(o.id, draft);
+      if (Object.keys(draft).length) await api.updateOrder(o.id, draft);
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries();
@@ -78,7 +78,7 @@ export function OrderDetails({ order: o, shop, earlier, onBack, onOpen }: Props)
     },
   });
   const remove = useSingleMutation({
-    mutationFn: () => backend.removeOrder(o.id),
+    mutationFn: () => api.removeOrder(o.id),
     onSuccess: () => {
       onBack();
       return queryClient.invalidateQueries();

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Catalog } from "@/shared/backend/types";
+import type { Catalog } from "@/shared/api/types";
 import { useCart } from "@/shop/context/CartContext";
 import { useWishlist } from "@/shop/context/WishlistContext";
 import { usePopup } from "@/shop/hooks/use-popup";

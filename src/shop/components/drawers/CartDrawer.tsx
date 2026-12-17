@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { primaryButton } from "@/shared/components/form";
 import { SafeImage } from "@/shared/components/SafeImage";
-import type { Catalog } from "@/shared/backend/types";
+import type { Catalog } from "@/shared/api/types";
 import { formatPrice } from "@/shared/data/products";
 import { MAX_QUANTITY } from "@/shared/lib/limits";
 import { LOOK_PIECES, quote } from "@/shared/lib/pricing";
@@ -84,7 +84,7 @@ export function CartDrawer({ open, onClose, catalog }: Props) {
           </ul>
           <div className="border-t border-border p-5">
             {settings.lookDiscount > 0 && missing > 0 && (
-              <Link to="/look" replace className="mb-3 block text-xs text-gold underline">
+              <Link href="/look" replace className="mb-3 block text-xs text-gold underline">
                 Add {missing} more kind{missing > 1 ? "s" : ""} of piece for {settings.lookDiscount}
                 % off
               </Link>
@@ -103,7 +103,7 @@ export function CartDrawer({ open, onClose, catalog }: Props) {
                 ? `Delivery ${formatPrice(settings.deliveryCharge)} is added at checkout.`
                 : "Delivery is free."}
             </p>
-            <Link to="/checkout" replace className={`block text-center ${primaryButton}`}>
+            <Link href="/checkout" replace className={`block text-center ${primaryButton}`}>
               Checkout
             </Link>
           </div>

@@ -1,6 +1,6 @@
 import { Share2, Shuffle, Sparkles, X } from "lucide-react";
 import { useRef, useState } from "react";
-import type { Catalog, OrderLine } from "@/shared/backend/types";
+import type { Catalog, OrderLine } from "@/shared/api/types";
 import { lookSlots } from "@/shared/data/categories";
 import { formatPrice } from "@/shared/data/products";
 import { outlineButton, primaryButton } from "@/shared/components/form";

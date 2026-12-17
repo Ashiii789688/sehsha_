@@ -1,7 +1,7 @@
 import { useBusy } from "@/shared/lib/single-flight";
 import { useState, type FormEvent } from "react";
-import { backend } from "@/shared/backend";
-import { errorText } from "@/shared/backend/errors";
+import { api } from "@/shared/api";
+import { errorText } from "@/shared/api/errors";
 import { Field, FormError, inputClass, primaryButton } from "@/shared/components/form";
 import { firstError, querySchema } from "@/shop/lib/validation";
 import { useHydrated } from "@/shop/hooks/use-hydrated";
@@ -30,7 +30,7 @@ export function AskForm({ about, onSent }: Props) {
     setError("");
     await run(async () => {
       try {
-        onSent(await backend.askQuery(parsed.data), parsed.data.phone);
+        onSent(await api.askQuery(parsed.data), parsed.data.phone);
       } catch (err) {
         setError(errorText(err));
       }

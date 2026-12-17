@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { backend } from "@/shared/backend";
-import { errorText } from "@/shared/backend/errors";
+import { api } from "@/shared/api";
+import { errorText } from "@/shared/api/errors";
 import { outlineButton } from "@/shared/components/form";
 import { Conversation } from "@/shared/components/Conversation";
 import { ReplyForm } from "@/shared/components/ReplyForm";
@@ -14,7 +14,7 @@ const statusText = {
 export function QueryThread({ queryNo, phone }: { queryNo: number; phone: string }) {
   const thread = useQuery({
     queryKey: ["my-query", queryNo, phone],
-    queryFn: () => backend.trackQuery(queryNo, phone),
+    queryFn: () => api.trackQuery(queryNo, phone),
     refetchInterval: 10_000, // new replies appear without reloading the page
   });
 
@@ -43,7 +43,7 @@ export function QueryThread({ queryNo, phone }: { queryNo: number; phone: string
         </p>
       </div>
       <Conversation messages={thread.data.messages} me="customer" otherName="SEHSHA" />
-      <ReplyForm onSend={(text) => backend.replyToQuery(queryNo, phone, text)} />
+      <ReplyForm onSend={(text) => api.replyToQuery(queryNo, phone, text)} />
     </div>
   );
 }

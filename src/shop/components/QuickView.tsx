@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Heart, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/shop/context/CartContext";
@@ -144,8 +144,7 @@ export function QuickView({
           </button>
           {slotOf(categories, p.category) && (
             <Link
-              to="/look"
-              search={{ items: p.id }}
+              href={`/look?items=${encodeURIComponent(p.id)}`}
               className="mt-3 flex items-center justify-center gap-2 text-sm text-gold underline"
             >
               <Sparkles className="h-4 w-4" /> Style this in Build Your Look

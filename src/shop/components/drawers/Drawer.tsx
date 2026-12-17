@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { primaryButton } from "@/shared/components/form";
@@ -46,7 +46,7 @@ export function EmptyDrawer({ icon, text }: { icon: ReactNode; text: string }) {
     <div className="flex flex-1 flex-col items-center justify-center gap-5 p-6 text-center">
       {icon}
       <p className="font-display text-2xl">{text}</p>
-      <Link to="/" hash="shop" replace className={primaryButton}>
+      <Link href="/#shop" replace className={primaryButton}>
         Start Exploring
       </Link>
     </div>

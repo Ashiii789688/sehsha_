@@ -1,4 +1,4 @@
-import type { Catalog, OrderLine } from "@/shared/backend/types";
+import type { Catalog, OrderLine } from "@/shared/api/types";
 import { lookSlots, slotOf, type LookSlot } from "@/shared/data/categories";
 import type { Product } from "@/shared/data/products";
 import { soldOut } from "@/shared/lib/pricing";

@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { backend } from "@/shared/backend";
+import { api } from "@/shared/api";
 import { FormError, inputClass } from "@/shared/components/form";
 import { compressImage } from "@/shared/lib/image";
 
@@ -14,7 +14,7 @@ export function ImageField({
   onChange: (url: string) => void;
 }) {
   const upload = useMutation({
-    mutationFn: async (file: File) => backend.uploadImage(await compressImage(file)),
+    mutationFn: async (file: File) => api.uploadImage(await compressImage(file)),
     onSuccess: onChange,
   });
   return (

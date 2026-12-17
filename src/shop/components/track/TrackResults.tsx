@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import type { RequestStatus, TrackedOrder, TrackedRequest } from "@/shared/backend/types";
+import type { RequestStatus, TrackedOrder, TrackedRequest } from "@/shared/api/types";
 import { Timeline } from "@/shared/components/Timeline";
 import { formatPrice } from "@/shared/data/products";
 
@@ -28,7 +28,10 @@ function ResultCard({
     <div className="mt-8 break-words rounded-2xl bg-card p-5 shadow-soft">
       <p className="font-display text-2xl">{title}</p>
       {children}
-      <Link to="/help" search={{ about }} className="mt-4 inline-block text-sm underline">
+      <Link
+        href={`/help?about=${encodeURIComponent(about)}`}
+        className="mt-4 inline-block text-sm underline"
+      >
         {ask}
       </Link>
     </div>

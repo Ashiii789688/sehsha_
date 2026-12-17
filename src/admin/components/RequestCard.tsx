@@ -2,13 +2,13 @@ import { MAX_PRICE } from "@/shared/lib/limits";
 import { useSingleMutation } from "@/shared/lib/single-flight";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
-import { backend } from "@/shared/backend";
+import { api } from "@/shared/api";
 import {
   requestStatuses,
   type CustomRequest,
   type RequestChanges,
   type RequestStatus,
-} from "@/shared/backend/types";
+} from "@/shared/api/types";
 import { formatDate } from "@/admin/format";
 import {
   Field,
@@ -42,7 +42,7 @@ export function RequestCard({ r }: { r: CustomRequest }) {
       if (draft.status !== undefined) changes.status = draft.status;
       if (draft.price !== undefined) changes.quoted_price = Number(draft.price) || null;
       if (draft.note !== undefined) changes.admin_note = draft.note;
-      if (Object.keys(changes).length) await backend.updateRequest(r.id, changes);
+      if (Object.keys(changes).length) await api.updateRequest(r.id, changes);
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries();
@@ -50,7 +50,7 @@ export function RequestCard({ r }: { r: CustomRequest }) {
     },
   });
   const remove = useSingleMutation({
-    mutationFn: () => backend.removeRequest(r.id),
+    mutationFn: () => api.removeRequest(r.id),
     onSuccess: () => queryClient.invalidateQueries(),
   });
 

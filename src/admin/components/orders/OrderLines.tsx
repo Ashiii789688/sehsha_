@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { inputClass } from "@/shared/components/form";
 import { NumberInput } from "@/shared/components/NumberInput";
-import type { Order } from "@/shared/backend/types";
+import type { Order } from "@/shared/api/types";
 import { formatPrice, type Product } from "@/shared/data/products";
 import { orderLines } from "@/shared/lib/order-edit";
 import { variantKey } from "@/shared/lib/pricing";

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { backend } from "@/shared/backend";
-import type { AdminUser } from "@/shared/backend/types";
+import { api } from "@/shared/api";
+import type { AdminUser } from "@/shared/api/types";
 
 export function useSession() {
   // undefined = still checking, null = signed out
   const [user, setUser] = useState<AdminUser | null | undefined>(undefined);
-  useEffect(() => backend.onAuthChange(setUser), []);
+  useEffect(() => api.onAuthChange(setUser), []);
   return user;
 }

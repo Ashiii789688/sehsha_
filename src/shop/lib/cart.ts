@@ -1,4 +1,4 @@
-import type { OrderLine } from "@/shared/backend/types";
+import type { OrderLine } from "@/shared/api/types";
 import type { Product } from "@/shared/data/products";
 import { MAX_QUANTITY } from "@/shared/lib/limits";
 import { available } from "@/shared/lib/pricing";

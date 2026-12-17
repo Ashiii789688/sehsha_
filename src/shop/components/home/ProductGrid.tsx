@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import type { Catalog } from "@/shared/backend/types";
+import type { Catalog } from "@/shared/api/types";
 import { inCategory, mainCategories, subCategories } from "@/shared/data/categories";
 import type { Product } from "@/shared/data/products";
 import { FadeUp } from "@/shop/components/FadeUp";
@@ -13,11 +13,9 @@ const chip = (active: boolean) =>
 
 export function ProductGrid({
   catalog,
-  ready,
   onOpen,
 }: {
   catalog: Catalog;
-  ready: boolean;
   onOpen: (p: Product) => void;
 }) {
   const hydrated = useHydrated();
@@ -96,9 +94,7 @@ export function ProductGrid({
       {list.length === 0 && (
         <p className="mt-10 text-center text-muted-foreground">No products found.</p>
       )}
-      <div
-        className={`mt-10 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4 ${ready ? "" : "invisible"}`}
-      >
+      <div className={`mt-10 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4`}>
         {list.map((p, i) => (
           <FadeUp key={p.id} delay={(i % 4) * 60}>
             <ProductCard p={p} onOpen={() => onOpen(p)} />
@@ -107,7 +103,7 @@ export function ProductGrid({
       </div>
       <p className="mt-10 text-center text-sm text-muted-foreground">
         Want it in your own measurements?{" "}
-        <Link to="/custom-order" className="text-espresso underline">
+        <Link href="/custom-order" className="text-espresso underline">
           Order a custom piece
         </Link>
       </p>

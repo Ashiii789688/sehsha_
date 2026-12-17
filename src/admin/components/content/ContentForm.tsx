@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Card } from "@/admin/components/Card";
 import { toEnglishDigits } from "@/shared/lib/digits";
-import { backend } from "@/shared/backend";
+import { api } from "@/shared/api";
 import {
   Field,
   FormError,
@@ -65,7 +65,7 @@ export function ContentForm({ content }: { content: SiteContent }) {
             JSON.stringify(value) !== JSON.stringify(opened[key as keyof SiteContent]),
         ),
       ) as Partial<SiteContent>;
-      if (Object.keys(changes).length) await backend.saveContent(changes);
+      if (Object.keys(changes).length) await api.saveContent(changes);
       return next;
     },
     onSuccess: async (next) => {

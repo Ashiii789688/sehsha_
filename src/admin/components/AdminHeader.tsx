@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { backend, isMock } from "@/shared/backend";
-import { resetMockData } from "@/shared/backend/mock";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { api } from "@/shared/api";
 import { outlineButton } from "@/shared/components/form";
 
 const tabs = [
@@ -20,30 +20,18 @@ export function AdminHeader({ onSignOut }: { onSignOut: () => void }) {
   // Shows how many customers are waiting for a reply.
   const stats = useQuery({
     queryKey: ["stats"],
-    queryFn: () => backend.getStats(),
+    queryFn: () => api.getStats(),
     refetchInterval: 30_000,
   });
   const waiting = stats.data?.openQueries ?? 0;
+  const pathname = usePathname();
   return (
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="font-display text-xl tracking-[0.3em]">
+        <Link href="/" className="font-display text-xl tracking-[0.3em]">
           SEHSHA
         </Link>
         <div className="flex gap-2 whitespace-nowrap">
-          {isMock && (
-            <button
-              onClick={() => {
-                if (!window.confirm("Put the sample data back? Your test changes will be lost."))
-                  return;
-                resetMockData();
-                window.location.reload();
-              }}
-              className={outlineButton}
-            >
-              Reset data
-            </button>
-          )}
           <a href="/guide/index.html" target="_blank" className={outlineButton}>
             Help
           </a>
@@ -56,11 +44,9 @@ export function AdminHeader({ onSignOut }: { onSignOut: () => void }) {
         {tabs.map((t) => (
           <Link
             key={t.to}
-            to={t.to}
-            activeOptions={{ exact: true, includeSearch: false }}
-            className="shrink-0 rounded-full px-4 py-2 text-sm"
-            activeProps={{ className: "bg-espresso text-ivory" }}
-            inactiveProps={{ className: "hover:bg-sand" }}
+            href={t.to}
+            aria-current={pathname === t.to ? "page" : undefined}
+            className={`shrink-0 rounded-full px-4 py-2 text-sm ${pathname === t.to ? "bg-espresso text-ivory" : "hover:bg-sand"}`}
           >
             {t.label}
             {t.to === "/admin/queries" && waiting > 0 && (

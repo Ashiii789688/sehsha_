@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Card } from "./Card";
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 
 export function StatTile({ label, value, to, search }: Props) {
   return (
-    <Link to={to} search={search ?? {}}>
+    <Link href={search ? `${to}?${new URLSearchParams(search)}` : to}>
       <Card>
         <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
         <p className="mt-2 font-display text-3xl">{value}</p>

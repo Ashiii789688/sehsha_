@@ -2,9 +2,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { Card } from "@/admin/components/Card";
 import { PageTitle } from "@/admin/components/PageTitle";
-import { backend } from "@/shared/backend";
-import { errorText, userError } from "@/shared/backend/errors";
-import type { Catalog, Order } from "@/shared/backend/types";
+import { api } from "@/shared/api";
+import { errorText, userError } from "@/shared/api/errors";
+import type { Catalog, Order } from "@/shared/api/types";
 import {
   Field,
   FormError,
@@ -61,7 +61,7 @@ export function OrderForm({ order, shop, onDone, onCancel }: Props) {
     mutationFn: async () => {
       // An empty box must not quietly become free delivery.
       if (!delivery) throw userError("Please enter the delivery charge (0 for free).");
-      return backend.saveOrder(opened ? { id: opened.id, revision: opened.revision ?? 0 } : null, {
+      return api.saveOrder(opened ? { id: opened.id, revision: opened.revision ?? 0 } : null, {
         customer,
         items,
         delivery: Number(delivery),

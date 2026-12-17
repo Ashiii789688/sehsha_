@@ -2,8 +2,8 @@ import { useSingleMutation } from "@/shared/lib/single-flight";
 import { useQueryClient } from "@tanstack/react-query";
 import { Card } from "@/admin/components/Card";
 import { queryStatusLabel, replyNotice } from "@/admin/format";
-import { backend } from "@/shared/backend";
-import type { CustomerQuery, QueryStatus } from "@/shared/backend/types";
+import { api } from "@/shared/api";
+import type { CustomerQuery, QueryStatus } from "@/shared/api/types";
 import { Conversation } from "@/shared/components/Conversation";
 import { FormError, outlineButton } from "@/shared/components/form";
 import { ReplyForm } from "@/shared/components/ReplyForm";
@@ -14,14 +14,14 @@ export function QueryCard({ q }: { q: CustomerQuery }) {
   // "Delete" takes the place of "Close", so a double click must not reach it.
   const setStatus = useSingleMutation(
     {
-      mutationFn: (status: QueryStatus) => backend.setQueryStatus(q.id, status),
+      mutationFn: (status: QueryStatus) => api.setQueryStatus(q.id, status),
       onSettled: () => queryClient.invalidateQueries(),
     },
     800,
   );
 
   const remove = useSingleMutation({
-    mutationFn: () => backend.removeQuery(q.id),
+    mutationFn: () => api.removeQuery(q.id),
     onSuccess: () => queryClient.invalidateQueries(),
   });
   const startedByVisitor = q.messages[0]?.from === "customer";
@@ -64,7 +64,7 @@ export function QueryCard({ q }: { q: CustomerQuery }) {
       <div className="my-4">
         <Conversation messages={q.messages} me="shop" otherName={q.customer_name} />
       </div>
-      <ReplyForm onSend={(text) => backend.replyAsShop(q.id, text)} />
+      <ReplyForm onSend={(text) => api.replyAsShop(q.id, text)} />
       <FormError message={setStatus.error?.message ?? remove.error?.message ?? ""} />
       {q.status !== "closed" && (
         <button

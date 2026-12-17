@@ -1,4 +1,4 @@
-import type { StatusEvent } from "@/shared/backend/types";
+import type { StatusEvent } from "@/shared/api/types";
 
 export const formatDateTime = (value: string) =>
   new Date(value).toLocaleString("en-GB", {

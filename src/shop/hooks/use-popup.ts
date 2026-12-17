@@ -1,20 +1,10 @@
-import { useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-
-declare module "@tanstack/history" {
-  interface HistoryState {
-    popup?: string;
-  }
-}
 
 /**
  * Which popup or drawer is open. Opening one adds a step to the browser's history, so the
  * phone's Back button closes it instead of leaving the shop.
  */
 export function usePopup() {
-  const router = useRouter();
-  const navigate = useNavigate();
-  const inHistory = useRouterState({ select: (s) => s.location.state.popup });
   const [popup, setPopup] = useState<string | null>(null);
   const current = useRef<string | null>(null); // set at once, so two clicks close only once
 
@@ -23,27 +13,33 @@ export function usePopup() {
     setPopup(name);
   };
 
-  // Back, or a link inside the popup, has left that history step.
   useEffect(() => {
-    if (!inHistory) show(null);
-  }, [inHistory]);
+    // Back has left the popup's history step.
+    const back = () => {
+      if (window.history.state?.popup !== current.current) show(null);
+    };
+    // A link inside the popup leads somewhere else in the shop.
+    const follow = (e: MouseEvent) => {
+      const link = (e.target as Element).closest?.("a[href^='/']");
+      if (link && !link.hasAttribute("target")) show(null);
+    };
+    window.addEventListener("popstate", back);
+    window.addEventListener("click", follow);
+    return () => {
+      window.removeEventListener("popstate", back);
+      window.removeEventListener("click", follow);
+    };
+  }, []);
 
   const open = (name: string) => {
     show(name);
-    void navigate({
-      to: ".",
-      search: true,
-      hash: true,
-      state: (previous) => ({ ...previous, popup: name }),
-      replace: false,
-      resetScroll: false,
-    });
+    window.history.pushState({ popup: name }, "");
   };
 
   const close = () => {
     if (!current.current) return;
     show(null);
-    if (router.history.location.state.popup) router.history.back();
+    if (window.history.state?.popup) window.history.back();
   };
 
   return { popup, open, close };

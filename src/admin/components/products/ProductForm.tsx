@@ -15,7 +15,7 @@ import type { Product } from "@/shared/data/products";
 import { compressImage } from "@/shared/lib/image";
 import { productProblem } from "@/shared/lib/product-rules";
 import { pruneStock, renameStock } from "@/shared/lib/stock";
-import { backend } from "@/shared/backend";
+import { api } from "@/shared/api";
 import { ColorEditor } from "./ColorEditor";
 import { StockEditor } from "./StockEditor";
 
@@ -102,7 +102,7 @@ export function ProductForm({
         c.was && c.was !== c.name.trim() ? [{ from: c.was, to: c.name.trim() }] : [],
       );
 
-      await backend.saveProduct(
+      await api.saveProduct(
         product?.id ?? null,
         {
           name: form.name.trim(),

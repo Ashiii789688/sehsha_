@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Facebook, Instagram, MessageCircle, Music2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useWishlist } from "@/shop/context/WishlistContext";
-import { backend } from "@/shared/backend";
-import { errorText } from "@/shared/backend/errors";
+import { api } from "@/shared/api";
+import { errorText } from "@/shared/api/errors";
 import type { SiteContent } from "@/shared/data/content";
 import { whatsappLink } from "@/shared/lib/whatsapp";
 import { useHydrated } from "@/shop/hooks/use-hydrated";
@@ -24,7 +24,7 @@ export function Footer({ contact }: { contact: SiteContent["contact"] }) {
     setError("");
     setBusy(true);
     try {
-      await backend.subscribe(email.trim());
+      await api.subscribe(email.trim());
       setEmail("");
       showToast("Welcome to SEHSHA ✨");
     } catch (err) {
@@ -104,10 +104,10 @@ export function Footer({ contact }: { contact: SiteContent["contact"] }) {
           </a>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-          <Link to="/track" className="underline hover:text-gold-light">
+          <Link href="/track" className="underline hover:text-gold-light">
             Track your order
           </Link>
-          <Link to="/help" className="underline hover:text-gold-light">
+          <Link href="/help" className="underline hover:text-gold-light">
             Ask us a question
           </Link>
         </div>

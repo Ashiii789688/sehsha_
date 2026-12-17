@@ -1,24 +1,21 @@
 # Setup
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer and a free [Supabase](https://supabase.com)
+project.
 
-## Now: practice with mock data (no account needed)
+## 1. The database
 
-Run `npm i`, then `npm run dev`. Everything works, including `/admin` with the demo login
-`admin@sehsha.test` / `demo1234` (filled in for you).
+**Already have the SEHSHA database?** (set up for the earlier version of the site) Skip to
+step 2. Your products, orders and admin login stay as they are. After the new site is live,
+run [`supabase/cleanup-old-backend.sql`](../supabase/cleanup-old-backend.sql) once to remove
+the old database functions. Do not run it earlier: the old website depends on them.
 
-The data is saved **in that one browser only**: an order placed on a phone does not show up
-in the admin panel on a laptop. **Reset sample data** in the admin panel starts again.
-The demo login gives no real security.
+**Starting a new one** (about 10 minutes):
 
-Do the steps below when everything is final.
-
-## 1. Create the database (once, about 10 minutes)
-
-1. Create a free account and a new project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste all of [`supabase/schema.sql`](../supabase/schema.sql) and press **Run**.
-   This creates the tables, the access rules, the photo storage, the categories, the 14 starting products and the home page words and
-   pictures. Afterwards you change any of them in the admin panel.
+1. Create a new project at [supabase.com](https://supabase.com). Note the database password.
+2. Open **SQL Editor**, paste all of [`supabase/schema.sql`](../supabase/schema.sql) and press
+   **Run**. This creates the tables, the photo storage, the categories, the 14 starting
+   products and the home page words and pictures.
 3. Open **Authentication > Users > Add user**. Enter your email and a strong password
    (tick "Auto confirm user").
 4. Make that user an admin. In the SQL Editor run this, with your email:
@@ -32,43 +29,46 @@ Do the steps below when everything is final.
 
 ## 2. Connect the website
 
-Copy `.env.example` to a new file named `.env` and fill it in from
-**Project Settings > API** in Supabase:
+Copy `.env.example` to a new file named `.env.local` and fill in the three values:
 
-```
-VITE_SUPABASE_URL=https://xxxx.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxx
-```
+| Setting                    | Where to find it in Supabase                       |
+| -------------------------- | -------------------------------------------------- |
+| `SUPABASE_URL`             | Project Settings > API                             |
+| `SUPABASE_PUBLISHABLE_KEY` | Project Settings > API (publishable or `anon` key) |
+| `DATABASE_URL`             | **Connect** button > **Transaction pooler** > URI  |
 
-Only use the **publishable** (or `anon`) key. It is meant to be public; the database rules
-protect the data. **Never** put the `secret` / `service_role` key in this project.
+In `DATABASE_URL`, replace `[YOUR-PASSWORD]` with your database password. If you have
+forgotten it: **Project Settings > Database > Reset database password**. A password with
+characters such as `@ : / ? #` must be URL-encoded, so letters and numbers are easiest.
+
+`DATABASE_URL` gives full access to the database. Never commit `.env.local`, never send it to
+anyone, and **never** put the `secret` / `service_role` key in this project.
 
 ## 3. Run it
 
-| What                              | Command               | Address               |
-| --------------------------------- | --------------------- | --------------------- |
-| Install (first time)              | `npm i`               |                       |
-| Development                       | `npm run dev`         | shown in the terminal |
-| Production build on your computer | `npm run start:local` | http://localhost:3000 |
-| Tests                             | `npm test`            |                       |
+```sh
+npm i
+npm run dev
+```
 
-The admin panel is at `/admin`.
+Open http://localhost:3000. The admin panel is at `/admin`.
 
-Without a `.env` file the site runs on mock data, as described at the top.
-
-## 4. Publish
-
-Any host that runs Node works. With [Vercel](https://vercel.com) (free):
+## 4. Publish on Vercel
 
 1. Push this project to your GitHub repository.
-2. In Vercel choose **Add New > Project** and import that repository.
-3. Under **Environment Variables** add the values from your `.env` file.
-4. Press **Deploy**. Every later push to `main` publishes again.
+2. In Vercel choose **Add New > Project** and import it (or open the existing project).
+3. Under **Settings > Environment Variables** add the same three settings.
+4. Deploy. Every later push to `main` publishes again.
 
-## Check after setup
+If you had the earlier version on Vercel, add the three settings **before** you push, and the
+old `VITE_` settings can then be removed. For speed, choose a function region near your
+database (**Settings > Functions**).
 
-- [ ] The home page shows the 14 products.
-- [ ] Place a test order; it appears under **Admin > Orders**.
+## Check after publishing
+
+- [ ] The home page shows your products.
+- [ ] Sign in at `/admin`.
+- [ ] Place a test order; it appears under **Admin > Orders**. Cancel and delete it.
 - [ ] Send a custom request with a photo; the photo opens under **Custom Requests**.
 - [ ] Ask a question on **Ask us**, reply under **Admin > Queries**, and see the reply.
 - [ ] Add a product with a photo; it appears in the shop.

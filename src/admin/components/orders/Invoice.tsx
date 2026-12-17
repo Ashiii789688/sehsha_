@@ -1,5 +1,5 @@
 import { formatDate } from "@/admin/format";
-import type { Order } from "@/shared/backend/types";
+import type { Order } from "@/shared/api/types";
 import { formatPrice } from "@/shared/data/products";
 
 /** Invisible on screen; it is the only thing printed (see .print-invoice in styles.css). */

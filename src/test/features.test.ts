@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { csvCell } from "@/admin/export";
-import { mockBackend } from "@/shared/backend/mock";
-import type { Catalog } from "@/shared/backend/types";
+import { freshShop, shop } from "./test-shop";
+import type { Catalog } from "@/shared/api/types";
 import { inCategory, seedCategories } from "@/shared/data/categories";
 import { defaultContent } from "@/shared/data/content";
 import { demoProducts } from "@/shared/data/products";
@@ -69,28 +69,22 @@ describe("Order export", () => {
   });
 });
 
-describe("Customer queries (mock data)", () => {
+describe("Customer queries", () => {
   it("goes back and forth between customer and shop", async () => {
-    // The test environment's own localStorage does not work on new Node versions.
-    const saved = new Map<string, string>();
-    vi.stubGlobal("localStorage", {
-      getItem: (key: string) => saved.get(key) ?? null,
-      setItem: (key: string, value: string) => saved.set(key, value),
-      removeItem: (key: string) => saved.delete(key),
-    });
+    await freshShop();
     const phone = "03221112222";
-    const no = await mockBackend.askQuery({ name: "Test", phone, about: "", text: "Hello?" });
-    const id = (await mockBackend.listQueries()).find((q) => q.query_no === no)!.id;
+    const no = await shop.askQuery({ name: "Test", phone, about: "", text: "Hello?" });
+    const id = (await shop.listQueries()).find((q) => q.query_no === no)!.id;
 
-    await mockBackend.replyAsShop(id, "Hi, how can we help?");
-    expect((await mockBackend.trackQuery(no, phone))!.status).toBe("answered");
+    await shop.replyAsShop(id, "Hi, how can we help?");
+    expect((await shop.trackQuery(no, phone))!.status).toBe("answered");
 
-    await mockBackend.replyToQuery(no, phone, "About sizes");
-    expect(await mockBackend.trackQuery(no, phone)).toMatchObject({
+    await shop.replyToQuery(no, phone, "About sizes");
+    expect(await shop.trackQuery(no, phone)).toMatchObject({
       status: "open",
       messages: [{ from: "customer" }, { from: "shop" }, { from: "customer" }],
     });
-    expect(await mockBackend.trackQuery(no, "03999999999")).toBeNull();
-    await expect(mockBackend.replyToQuery(no, phone, "  ")).rejects.toThrow();
+    expect(await shop.trackQuery(no, "03999999999")).toBeNull();
+    await expect(shop.replyToQuery(no, phone, "  ")).rejects.toThrow();
   });
 });

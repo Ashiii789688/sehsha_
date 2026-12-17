@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { primaryButton } from "@/shared/components/form";
 import { SafeImage } from "@/shared/components/SafeImage";
 import { FadeUp } from "@/shop/components/FadeUp";
@@ -26,7 +26,7 @@ export function Story({ story }: { story: SiteContent["story"] }) {
         <p className="mt-6 whitespace-pre-line leading-relaxed text-muted-foreground">
           {story.text}
         </p>
-        <Link to="/custom-order" className={`mt-8 inline-block ${primaryButton}`}>
+        <Link href="/custom-order" className={`mt-8 inline-block ${primaryButton}`}>
           Order Custom Stitching
         </Link>
       </FadeUp>

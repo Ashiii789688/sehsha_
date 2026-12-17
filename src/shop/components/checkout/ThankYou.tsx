@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { primaryButton } from "@/shared/components/form";
 import { formatPrice } from "@/shared/data/products";
@@ -36,10 +36,10 @@ export function ThankYou({ orderNo }: { orderNo: number }) {
           </p>
         </div>
       )}
-      <Link to="/track" search={{ order: orderNo }} className="mt-4 block text-sm underline">
+      <Link href={`/track?order=${orderNo}`} className="mt-4 block text-sm underline">
         Track this order
       </Link>
-      <Link to="/" className={`mt-8 inline-block ${primaryButton}`}>
+      <Link href="/" className={`mt-8 inline-block ${primaryButton}`}>
         Continue Shopping
       </Link>
     </div>
