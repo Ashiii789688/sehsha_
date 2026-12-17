@@ -1,4 +1,4 @@
-// Limits against fake and mistaken orders. supabase/schema.sql uses the same numbers.
+// Limits against fake and mistaken orders. The browser and the server use these numbers.
 
 /** Most pieces of one size and colour in an order. */
 export const MAX_QUANTITY = 10;

@@ -32,7 +32,7 @@ const looks: LookSlot[][] = [
   ["top", "bottom", "bag", "jewellery", "extra"],
 ];
 
-/** The order total. The database function place_order repeats these rules. */
+/** The order total. The server uses this same function, so a price cannot be faked. */
 export function quote(
   items: { product: Product; quantity: number }[],
   categories: Category[],

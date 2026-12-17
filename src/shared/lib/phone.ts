@@ -3,7 +3,7 @@ import { toEnglishDigits } from "./digits";
 /**
  * One spelling for every phone number, so "+92 300 1234567" and "0300-1234567" are the same
  * customer. Pakistani mobiles become 03XXXXXXXXX; other countries stay as +number.
- * Returns "" when it is not a usable number. The database function normal_phone repeats this.
+ * Returns "" when it is not a usable number. The server uses this same function.
  */
 export function normalPhone(raw: string): string {
   let text = toEnglishDigits(raw).replace(/[^0-9+]/g, "");

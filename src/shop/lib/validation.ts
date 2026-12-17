@@ -2,7 +2,7 @@ import { z } from "zod";
 import { localDate } from "@/shared/lib/date";
 import { normalPhone } from "@/shared/lib/phone";
 
-// The database repeats these checks; these give the visitor instant feedback.
+// The browser uses these for instant feedback, and the server runs the same checks again.
 
 const text = (min: number, max: number, message: string) =>
   z.string().trim().min(min, message).max(max, message);

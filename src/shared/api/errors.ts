@@ -1,4 +1,4 @@
-const USER_ERROR = "P0001"; // the code our database functions raise with
+const USER_ERROR = "P0001"; // marks a message that is meant for the person
 
 /** An error whose message is meant to be shown to the visitor. */
 export const userError = (message: string) =>

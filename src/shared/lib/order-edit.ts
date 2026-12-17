@@ -3,7 +3,7 @@ import type { Category } from "@/shared/data/categories";
 import type { Product } from "@/shared/data/products";
 import { quote, type Settings } from "./pricing";
 
-// An order the shop writes or changes itself. The database function save_order repeats these.
+// An order the shop writes or changes itself. The server uses these same functions.
 
 type Item = Order["order_items"][number];
 
